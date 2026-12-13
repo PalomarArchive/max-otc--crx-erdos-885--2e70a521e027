@@ -1,6 +1,6 @@
 # Erdős Problem #885: negative answer
 
-Lean 4 proof of the negative answer to Erdős Problem #885, with no hypothesis. `Erdos885.not_erdos_885` is the negation of formal-conjectures `Erdos885.erdos_885` (commit `80b5e12`, `ErdosProblems/885.lean`), with the body verbatim. Version 1 (PALOMAR-2026-12-09-000014, commit `825ff78`) derived the negative answer from L. Alpöge's released `UniformBombieriLang.Statement`, taken as a hypothesis; this version has no hypothesis.
+Lean 4 proof of the negative answer to Erdős Problem #885, with no hypothesis. `Erdos885.not_erdos_885` is the negation of formal-conjectures `Erdos885.erdos_885` (commit `80b5e12`, `ErdosProblems/885.lean`), with the body verbatim. Version 1 (PALOMAR-2026-12-09-000014, commit `5e43caf`) derived the negative answer from L. Alpöge's released `UniformBombieriLang.Statement`, taken as a hypothesis; this version has no hypothesis.
 
 **Statement.** With D(N) = {|a − b| : N = ab}, it is not true that for every k ≥ 1 there are k positive integers N whose sets D(N) have at least k common elements.
 
