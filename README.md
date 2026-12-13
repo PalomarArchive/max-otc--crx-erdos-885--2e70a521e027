@@ -1,23 +1,19 @@
-# Erdős Problem #885 from L. Alpöge's uniform Bombieri–Lang statement
+# Erdős Problem #885: negative answer
 
-**Credit.** Alon, Angel, Benjamini and Lubetzky (Israel J. Math. 188 (2012)) showed in substance that uniform bounds for rational points on curves, which Caporaso, Harris and Mazur derive from the Bombieri–Lang conjecture, give a negative answer. The link to Problem 885 was written on 20 November 2026 in `1337isnot1337/solved-conjectures` (`docs/erdos-rosenfeld-research.md`). This repository adds a Lean 4 proof of the negative answer from Alpöge's statement.
+Lean 4 proof of the negative answer to Erdős Problem #885, with no hypothesis. `Erdos885.not_erdos_885` is the negation of formal-conjectures `Erdos885.erdos_885` (commit `80b5e12`, `ErdosProblems/885.lean`), with the body verbatim. Version 1 (PALOMAR-2026-12-09-000014, commit `825ff78`) derived the negative answer from L. Alpöge's released `UniformBombieriLang.Statement`, taken as a hypothesis; this version has no hypothesis.
 
-**Statement.** Erdős Problem #885, copied verbatim from formal-conjectures (`ErdosProblems/885.lean`) as `FCStatement` (`AbcCond/Erdos885.lean`). The Lean proves `¬ FCStatement`.
+**Statement.** With D(N) = {|a − b| : N = ab}, it is not true that for every k ≥ 1 there are k positive integers N whose sets D(N) have at least k common elements.
 
-**Hypothesis.** `UniformBombieriLang.Statement`, released by L. Alpöge on 7 December 2026 (`Alpoge/`, fetched by `fetch-alpoge.sh` and checked by SHA-256; its proof is not yet released). Only its `Count` part is used.
+**Proof.** If d ∈ D(N), then d² + 4N is a square. `GridChart.obstruction` shows that one nonzero rational polynomial in ten variables vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. `transfer` applies the Combinatorial Nullstellensatz to the grid −4N, d² and bounds k by the degree. `Proof.md` gives the argument.
 
-**Method.** If `d ∈ D(N)` with `N = ab`, then `d² + 4N = (a + b)²`. Four common elements `d_j` therefore give rational points on `{y_j² = x + d_j²}` in `ℂ⁵`. `AbcCond/FourSquaresUBL.lean` checks the *general type* condition of `Count` directly. The derivation `d/dy₀` extends from `ℂ(y₀)` to the function field, and the forms `1/(y₁y₂y₃)` and `y₀/(y₁y₂y₃)` are regular at every valuation ring that contains `ℂ`. No genus is computed. The count is at most `ack 23 6`.
+**Credit.** The rational Jacobian estimate is OpenAI's: `Jacobian.integerJacobianBound` and `Menu.bound_charge` from the [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) Vojta development (commit `0a7d702`). `Access.lean` applies the bound through `import all`. Alon, Angel, Benjamini and Lubetzky (Israel J. Math. 188 (2012)) showed in substance that the Bombieri–Lang conjecture gives the negative answer.
 
-**Theorems** (namespace `AbcCond.Erdos885UBL`):
+**Files.** `Challenge.lean` (statement), `Definitions.lean` (the formal-conjectures definition, with the imports of `Challenge.lean`), `Solution.lean` and `Grid*.lean` (proof), `Access.lean`, and `OAI/` (the 521 files of the openai/math import closure, unchanged, with `OAI/SHA256SUMS` and `OAI/LICENSE`).
 
-| Theorem | Statement | Axioms |
-|---|---|---|
-| `uniformSquares4_of_uniformBombieriLang` | `UniformBombieriLang.Statement → UniformSquares4` | propext, Classical.choice, Quot.sound |
-| `erdos_885_of_uniformBombieriLang` | `UniformBombieriLang.Statement → ¬ FCStatement` | propext, Classical.choice, Quot.sound |
-| `erdos_885` | `¬ FCStatement` from Alpöge's statement | also `sorryAx` until his proof is released |
+**Axioms.** `Erdos885.not_erdos_885` depends on propext, Classical.choice and Quot.sound.
 
-**Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `./fetch-alpoge.sh && lake exe cache get && lake build`.
+**Build.** Lean v4.35.0-rc2, Mathlib `065356127b1d`: `lake exe cache get && lake build`.
 
-**License.** Apache-2.0 for `AbcCond/`. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
+**License.** Apache-2.0. The files under `OAI/` are from openai/math, Apache-2.0 (`OAI/LICENSE`). The definition and the statement come from formal-conjectures, Apache-2.0.
 
-Max Guillabert (CRX), 8 December 2026.
+AI systems (Claude, Anthropic; GPT, OpenAI) wrote the Lean proof in a research process run by CRX. No human mathematician has yet checked the proofs. Max Guillabert (CRX), 12 December 2026.

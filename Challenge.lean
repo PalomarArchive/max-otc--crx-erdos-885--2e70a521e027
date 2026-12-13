@@ -1,37 +1,17 @@
 module
 
 public import Mathlib
-public import Alpoge.UniformBombieriLang
 
 /-!
-# Erdős Problem 885 (negative answer) from L. Alpöge's uniform Bombieri–Lang statement
+# Erdős Problem 885, negative answer
 
-L. Alpöge released Lean statements of results he announced, without their proofs, on 7 December 2026
-(https://alpo.ge/statements_only.tar.gz). Each theorem in this file proves an implication from one of
-those statements, `UniformBombieriLang.Statement`, to statements of formal-conjectures
-(https://github.com/google-deepmind/formal-conjectures, commit `599cfdf`). No theorem proves
-`UniformBombieriLang.Statement`: it is a hypothesis of each theorem.
-
-`UniformBombieriLang.Statement` is a uniform form of the Bombieri–Lang conjecture in three parts
-(`Uniform`, `Lang`, `Count`). The proofs use only `Count`: let `k` be algebraically closed of
-characteristic zero, `N ≤ σ`, `t ⊆ k` algebraically independent over `ℚ`, `K ⊆ k` a field of degree
-at most `σ` over `ℚ(t)`, and `X ⊆ k^N` the zero set of polynomials of total degree at most `σ`. If
-every point of `X`, over every extension field of `k`, generates a field of general type over `k`
-(`BirationalTypes.GeneralType`), then `X` has at most `ack 23 (σ + 1)` points with all coordinates
-in `K` (`ack` is the Ackermann function).
-
-`UniformBombieriLang.Statement` is imported, with the definitions it uses, from `Alpoge/UniformBombieriLang.lean`: his file
-`UniformBombieriLang.lean` (SHA-256 `67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4`) with the module header. The file is not part of this
-repository; `fetch-alpoge.sh` downloads it and checks the hash. The definitions and statements copied
-from formal-conjectures (`FormalConjectures/ErdosProblems/885.lean`) are verbatim; each theorem is named after its formal-conjectures
-statement, with the suffix `_of_statement`.
+The definition `Erdos885.factorDifferenceSet` is copied verbatim from formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures, commit `80b5e12`, Apache-2.0), file
+`FormalConjectures/ErdosProblems/885.lean`. `Erdos885.not_erdos_885` is the negation of
+`Erdos885.erdos_885` there, with the body verbatim.
 -/
 
 @[expose] public section
-
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
 
 open Nat Set Finset
 
@@ -45,17 +25,14 @@ def factorDifferenceSet (n : ℕ) : Set ℕ :=
   {d | ∃ a b : ℕ, n = a * b ∧ (d : ℤ) = |(a : ℤ) - b|}
 
 /-- Erdős Problem 885 has a negative answer: it is not true that for every $k \geq 1$ there are
-$k$ distinct positive integers $N_1, \ldots, N_k$ whose factor difference sets have at least $k$ common
-elements.
-
-The conclusion is the negation of formal-conjectures `Erdos885.erdos_885`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_885_of_statement (h : UniformBombieriLang.Statement) :
+$k$ distinct positive integers whose factor difference sets have at least $k$ common elements. This
+is the negation of formal-conjectures `Erdos885.erdos_885`. -/
+theorem not_erdos_885 :
     ¬ ∀ k ≥ 1,
     ∃ Ns : Finset ℕ,
       (∀ n ∈ Ns, 1 ≤ n) ∧
       Ns.card = k ∧
-      (⋂ n ∈ Ns, factorDifferenceSet n).ncard ≥ k :=
+      (⋂ n ∈ Ns, factorDifferenceSet n).ncard ≥ k := by
   sorry
 
 end Erdos885
