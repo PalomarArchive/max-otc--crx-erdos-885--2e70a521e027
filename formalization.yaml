@@ -46,11 +46,6 @@ sources:
     id: "https://www.erdosproblems.com/885"
     relationship: "background"
     note: "Source of the problem. A question of Erdős and Rosenfeld, Acta Arith. 79 (1997)."
-  - title: "The threshold for common factor differences"
-    type: "note"
-    id: "https://github.com/peilinliu66-dev/number-theory-notes/blob/fdc57710bf96fc8580b889d2f22027fa7c308edb/JSP-000736.md"
-    relationship: "independently-proves"
-    note: "GitHub user peilinliu66-dev, number-theory-notes commit fdc5771 (12 December 2026): a written proof of the negative answer to Erdős Problem 885, from OpenAI's Vojta theorem, public before this Lean proof. Not used here."
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/885.lean"
     relationship: "other"
