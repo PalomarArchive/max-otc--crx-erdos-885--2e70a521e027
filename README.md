@@ -8,7 +8,7 @@ Lean 4 proof of the negative answer to Erdős Problem #885, with no hypothesis. 
 
 **Credit.** The rational Jacobian estimate is OpenAI's: `Jacobian.integerJacobianBound` and `Menu.bound_charge` from the [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) Vojta development (commit `0a7d702`). `Access.lean` applies the bound through `import all`. Alon, Angel, Benjamini and Lubetzky (Israel J. Math. 188 (2012)) showed in substance that the Bombieri–Lang conjecture gives the negative answer.
 
-**Files.** `Challenge.lean` (statement), `Definitions.lean` (the formal-conjectures definition, with the imports of `Challenge.lean`), `Solution.lean` and `Grid*.lean` (proof), `Access.lean`, and `OAI/` (the 521 files of the openai/math import closure, unchanged, with `OAI/SHA256SUMS` and `OAI/LICENSE`).
+**Files.** `Challenge.lean` (statement), `Definitions.lean` (the formal-conjectures definition, with the imports of `Challenge.lean`), `Solution.lean` and `Grid*.lean` (proof), `Access.lean`, and `OAI/` (the 521 files of the openai/math import closure, with `OAI/SHA256SUMS` and `OAI/LICENSE`; `OAI/PATCHES.md` lists four proof-only changes for Mathlib renames).
 
 **Axioms.** `Erdos885.not_erdos_885` depends on propext, Classical.choice and Quot.sound.
 
